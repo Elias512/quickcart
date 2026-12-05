@@ -1,0 +1,39 @@
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: quickcart-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "5000"
+      VAULT_ADDR: http://vault:8200
+      FRONTEND_URL: http://100.77.8.68
+    expose:
+      - "5000"
+    networks:
+      - quickcart-network
+      - vault-lab_default
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    container_name: quickcart-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "100.77.8.68:80:80"
+    networks:
+      - quickcart-network
+
+networks:
+  quickcart-network:
+    driver: bridge
+
+  vault-lab_default:
+    external: true

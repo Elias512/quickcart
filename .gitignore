@@ -1,3 +1,4 @@
+
 # Environment secrets
 .env
 .env.*
@@ -12,6 +13,11 @@ dist/
 # Logs
 *.log
 
+# Docker
+*.tar
+
 # OS files
 .DS_Store
+
+# Local project notes
 quickcart.txt
