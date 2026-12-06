@@ -1,4 +1,3 @@
-
 services:
   backend:
     build:
@@ -22,6 +21,8 @@ services:
       context: ./frontend
       args:
         VITE_API_URL: /api
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
     container_name: quickcart-frontend
     restart: unless-stopped
     depends_on:
